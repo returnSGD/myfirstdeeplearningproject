@@ -39,7 +39,7 @@ class 数据集(Dataset):
         return image, label
 
 csv_file = r'train_labels.csv'
-img_dir = r'../train'
+img_dir = r'F:\文件\竞赛、项目经历\CNN_flower\train'
 
 transform = transforms.Compose([ # 加强鲁棒性
     transforms.Resize((600, 600)), # 强制将图片缩放到600x600（统一模型输入尺寸）
@@ -63,7 +63,7 @@ df['class']=标签编码器.fit_transform(df['category_id'])
     transform=transform
 )
 
-def train_model(model, train_loader, criterion, optimizer, num_epochs=10):
+def train_model(model, train_loader, criterion, optimizer, num_epochs=3):
     model.train() # 训练模式
     train_losses = [] # 记录每个epoch的平均损失
 
@@ -82,7 +82,7 @@ def train_model(model, train_loader, criterion, optimizer, num_epochs=10):
 
             if i % 100 == 99:  # 每100个batch打印一次
                 print(f'Epoch [{epoch + 1}/{num_epochs}], Step [{i + 1}/{len(train_loader)}], Loss: {loss.item():.4f}')
-        torch.save(model.state_dict(), "../model/best_model.pth")
+        torch.save(model.state_dict(), 'F:/文件/竞赛、项目经历/CNN_flower/model/best_model.pth')
         print('模型已保存')
         epoch_loss = running_loss / len(train_loader)
         train_losses.append(epoch_loss)
@@ -95,7 +95,7 @@ print("模型参数量:", sum(p.numel() for p in Model.parameters()))
 if __name__ == '__main__':
     训练加载器 = DataLoader(
         dataset=训练集,
-        batch_size=64,
+        batch_size=8,
         num_workers=4,
         shuffle=True
     )

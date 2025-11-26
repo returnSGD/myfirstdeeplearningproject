@@ -10,7 +10,7 @@ import torchvision.transforms as transforms
 import model
 import time
 
-index_to_id = json.load(open('model/config.json', 'r', encoding='utf-8'))
+index_to_id = json.load(open(r"F:\文件\竞赛、项目经历\CNN_flower\model\config.json", 'r', encoding='utf-8'))
 
 def parse_arguments():
     """解析命令行参数"""
@@ -21,7 +21,7 @@ def parse_arguments():
 
 def load_model():
     Model = model.Model
-    Model.load_state_dict(torch.load("model/best_model.pth"))
+    Model.load_state_dict(torch.load(r"F:\文件\竞赛、项目经历\CNN_flower\model\best_model.pth"))
     Model.eval()
     return Model
 
